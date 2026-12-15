@@ -10,7 +10,11 @@ client = HiAPI()  # reads HIAPI_API_KEY
 try:
     task = client.tasks.run(
         model="seedance-2.0",
-        input={"prompt": "a cyan glass data center entrance", "resolution": "1080p"},
+        input={
+            "aspect_ratio": "16:9",
+            "prompt": "a cyan glass data center entrance",
+            "resolution": "1080p",
+        },
         on_update=lambda t: print("status:", t.status),
         poll_interval=3.0,
         timeout=600,

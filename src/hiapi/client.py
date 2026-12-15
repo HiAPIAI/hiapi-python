@@ -35,7 +35,11 @@ class HiAPI:
         client = HiAPI(api_key="sk-...")
         task = client.tasks.run(
             model="seedance-2.0",
-            input={"prompt": "a cyan glass data center", "resolution": "1080p"},
+            input={
+                "aspect_ratio": "16:9",
+                "prompt": "a cyan glass data center",
+                "resolution": "1080p",
+            },
             on_update=lambda t: print(t.status),
         )
         print(task.output[0].url)

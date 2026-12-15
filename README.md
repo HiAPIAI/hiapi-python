@@ -28,7 +28,7 @@ client = HiAPI(api_key="sk-...")  # or set HIAPI_API_KEY
 
 task = client.tasks.run(
     model="seedance-2.0",
-    input={"prompt": "a cyan glass data center entrance", "resolution": "1080p"},
+    input={"aspect_ratio": "16:9", "prompt": "a cyan glass data center entrance", "resolution": "1080p"},
     on_update=lambda t: print("status:", t.status),
 )
 
@@ -52,7 +52,7 @@ persistent storage before it expires — see the
 ```python
 created = client.tasks.create(
     model="seedance-2.0",
-    input={"prompt": "...", "resolution": "720p"},
+    input={"aspect_ratio": "16:9", "prompt": "...", "resolution": "720p"},
     callback={"url": "https://your-app.com/hiapi/callback", "when": "final"},
 )
 print(created.task_id)
@@ -95,7 +95,7 @@ about 24 hours returns the first task instead of creating and billing a new one
 ```python
 created = client.tasks.create(
     model="seedance-2.0",
-    input={"prompt": "..."},
+    input={"aspect_ratio": "16:9", "prompt": "..."},
     idempotency_key="order-8472:video",   # a stable key you derive per job
 )
 if created.idempotent_replay:
